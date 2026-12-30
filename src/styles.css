@@ -180,14 +180,24 @@ h2, h3 { font-weight: 700; font-stretch: 112%; line-height: 1.1; letter-spacing:
   .code .string { color: var(--coral); }
   .caret { background: #fff; }
 }
-/* Em pé: texto em cima, rosto embaixo */
+/* Em pé: texto em cima, rosto embaixo. A foto e o gráfico começam onde os botões terminam (--copy). */
 @media (max-width: 760px) and (max-aspect-ratio: 9/10) {
-  .hero-copy { padding-top: 5.8rem; }
-  .hero-line { font-size: min(13.4vw, 4.4rem); }
-  .hero-copy h1 { margin: 1rem 0 1.3rem; font-size: 1.05rem; line-height: 1.45; }
-  .hero { --tall: max(100svh, 50rem); height: var(--tall); }
-  .hero-photo { --h: min(108vw, var(--tall) - var(--wall) - 25.8rem); left: calc(47% - var(--h) * 0.317); }
-  .hero-chart { left: 0; bottom: var(--wall); height: calc(var(--tall) - var(--wall) - 26.8rem); }
+  .hero {
+    --wall: 13rem;
+    --tall: max(100svh, 50rem);
+    --title: min(12.6vw, 4.4rem);
+    --copy: calc(3 * var(--title) + 15.9rem);
+    --room: calc(var(--tall) - var(--wall) - var(--copy));
+    height: var(--tall);
+  }
+  .code { font-size: min(2.9vw, 0.73rem); line-height: 1.4; }
+  .hero-copy { padding-top: 5.2rem; }
+  .hero-line { font-size: var(--title); }
+  .hero-copy h1 { margin: 0.9rem 0 1.1rem; font-size: 1.05rem; line-height: 1.45; }
+  .hero-copy .button { padding-block: 0.7rem; }
+  /* Maior que o espaço livre: a faixa azul cobre da cintura para baixo. */
+  .hero-photo { --h: min(calc(var(--room) * 1.55), 108vw); top: calc(100% - var(--wall) - min(var(--room), var(--h) - 2px)); bottom: auto; left: calc(48% - var(--h) * 0.317); }
+  .hero-chart { left: 0; bottom: var(--wall); height: var(--room); }
 }
 /* Estreita, mas não em pé: coluna de texto ao lado do rosto */
 @media (max-width: 760px) and (min-aspect-ratio: 9/10) {
@@ -214,4 +224,11 @@ h2, h3 { font-weight: 700; font-stretch: 112%; line-height: 1.1; letter-spacing:
     .path-pin { height: auto; padding-bottom: 50svh; }
   .path-steps li { position: static; margin-bottom: 3rem; opacity: 1; transform: none; }
   .path-chart { width: 100%; }
+}
+
+/* Telas bem estreitas: os dois botões na mesma linha; "Ver projetos" já faz o papel do menu. */
+@media (max-width: 370px) {
+  .header nav { display: none; }
+  .hero-copy .actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .hero-copy .button { padding-inline: 0.9rem; font-size: 0.95rem; white-space: nowrap; }
 }
