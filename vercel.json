@@ -1,0 +1,4 @@
+{
+  "framework": "vite",
+  "redirects": [{ "source": "/cv.html", "destination": "/curriculo.pdf", "permanent": false }]
+}
