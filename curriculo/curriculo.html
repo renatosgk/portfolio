@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Renato Kenji Sugaki, currículo</title>
+<meta name="author" content="Renato Kenji Sugaki">
+<style>
+@font-face { font-family: 'Mona Sans'; src: url('../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 210mm; padding: 15mm 17mm 11mm; font: 400 9.7pt/1.5 'Mona Sans', sans-serif; color: #141937; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'clig' 0, 'calt' 0; }
+a { color: inherit; text-decoration: none; }
+header { padding-bottom: 4mm; border-bottom: 2.5pt solid #2337d6; }
+h1 { font-weight: 750; font-size: 25pt; line-height: 1.1; letter-spacing: -0.035em; }
+.role { margin: 1mm 0 2.4mm; font-weight: 600; font-size: 12pt; color: #2337d6; }
+.contact { font-size: 8.9pt; }
+h2 { margin: 6mm 0 1.8mm; font-weight: 700; font-size: 12pt; color: #2337d6; }
+h3 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 10.3pt; }
+h3 a { font-weight: 500; font-size: 8.6pt; color: #2337d6; }
+article { break-inside: avoid; }
+article + article { margin-top: 3.3mm; }
+.stack { font-weight: 500; font-size: 8.8pt; color: #4d5375; }
+ul { margin-top: .5mm; padding-left: 4mm; }
+li::marker { color: #2337d6; }
+.skills p + p { margin-top: .5mm; }
+b { font-weight: 650; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Renato Kenji Sugaki</h1>
+  <p class="role">Desenvolvedor Júnior | Backend e Dados</p>
+  <p class="contact">São Paulo, SP | (11) 94820-8980 | <a href="mailto:renato.k.sgk@gmail.com">renato.k.sgk@gmail.com</a> | <a href="https://github.com/renatosgk">github.com/renatosgk</a> | <a href="https://www.linkedin.com/in/renato-kenji">linkedin.com/in/renato-kenji</a></p>
+</header>
+
+<h2>Resumo</h2>
+<p>Desenvolvedor formado em Análise e Desenvolvimento de Sistemas pela FIAP. Construo APIs REST em Java com Spring Boot e em C# com ASP.NET Core, com autenticação, filas e banco Oracle, e analiso dados com Python e Pandas. Busco uma vaga júnior de backend ou de dados.</p>
+
+<h2>Projetos</h2>
+<article>
+  <h3>OrbitX, monitoramento de datacenters <a href="https://github.com/renatosgk/OrbitX.API">github.com/renatosgk/OrbitX.API</a></h3>
+  <p class="stack">Java, Spring Boot, Spring AI, RabbitMQ, Oracle, Flyway, Docker | Equipe de 4 pessoas, FIAP, 2026</p>
+  <ul>
+    <li>API que acompanha temperatura, energia e alertas de datacenters, com telemetria simulada.</li>
+    <li>Alertas publicados em fila no RabbitMQ e enviados por e-mail por um serviço separado, sem travar a API.</li>
+    <li>Assistente de IA (RAG e Llama 3.3) que consulta os indicadores da API antes de responder.</li>
+  </ul>
+</article>
+<article>
+  <h3>OrbitX em C# <a href="https://github.com/renatosgk/OrbitX.CSHARP">github.com/renatosgk/OrbitX.CSHARP</a></h3>
+  <p class="stack">C#, ASP.NET Core 8, Entity Framework Core, RabbitMQ, Oracle, xUnit, Moq | Equipe de 4 pessoas, FIAP, 2026</p>
+  <ul>
+    <li>API de datacenters e alertas em Clean Architecture, com autenticação JWT.</li>
+    <li>33 testes automatizados de serviços e repositórios.</li>
+  </ul>
+</article>
+<article>
+  <h3>OS Fácil, ordens de serviço para oficinas <a href="https://github.com/renatosgk/Os-Facil.API">github.com/renatosgk/Os-Facil.API</a></h3>
+  <p class="stack">Java, Spring Boot, Spring Security, Oracle, Flyway, Docker, Angular | FIAP, 2025 a 2026</p>
+  <ul>
+    <li>API que cobre o caminho da ordem de serviço, do cadastro do veículo ao pagamento.</li>
+    <li>Login com JWT e três perfis de acesso: cliente, funcionário e administrador.</li>
+    <li>Exportação da ordem em PDF, com testes automatizados.</li>
+  </ul>
+</article>
+<article>
+  <h3>LUME, bem-estar no trabalho <a href="https://github.com/renatosgk/lume">github.com/renatosgk/lume</a></h3>
+  <p class="stack">Java, Spring Boot, Spring Security, Oracle, ThingSpeak (IoT) | FIAP, 2025</p>
+  <ul>
+    <li>API que lê batimento e temperatura de sensores a cada minuto e junta os dados a um check-in emocional para gerar relatórios.</li>
+  </ul>
+</article>
+<article>
+  <h3>Bitcoin e S&amp;P 500, painel de mercado <a href="https://github.com/renatosgk/BTC-X-SP500">github.com/renatosgk/BTC-X-SP500</a></h3>
+  <p class="stack">Python, Pandas, pandas_ta, yfinance, Plotly | 2026</p>
+  <ul>
+    <li>Coleta um ano de preços no Yahoo Finance, calcula Ichimoku e média móvel de 20 dias e compara os dois mercados em gráficos interativos.</li>
+  </ul>
+</article>
+
+<h2>Habilidades técnicas</h2>
+<div class="skills">
+  <p><b>Backend:</b> Java, Spring Boot, Spring Security, Spring AI, JPA/Hibernate, C#, ASP.NET Core, API REST, JWT, RabbitMQ</p>
+  <p><b>Dados:</b> Python, Pandas, NumPy, Plotly, SQL, ETL, Power BI, Excel intermediário, Jupyter Notebook</p>
+  <p><b>Banco e ferramentas:</b> Oracle, Flyway, Docker, Git, GitHub, Azure DevOps</p>
+</div>
+
+<h2>Formação e idiomas</h2>
+<p><b>FIAP,</b> Tecnólogo em Análise e Desenvolvimento de Sistemas, concluído em 2026</p>
+<p><b>ServiceNow,</b> em estudo para a certificação</p>
+<p><b>Inglês</b> intermediário</p>
+</body>
+</html>

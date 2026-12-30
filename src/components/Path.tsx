@@ -35,7 +35,7 @@ export default function Path() {
       <div className="path-pin">
         <ol className="wrap path-steps">
           {milestones.map(({ when, what }, i) => (
-            <li key={when} className={i === active ? 'is-on' : ''}><h3>{when}</h3><p>{what}</p></li>
+            <li key={when} className={i === active ? 'is-on' : ''} data-clear={i === active || undefined}><h3>{when}</h3><p>{what}</p></li>
           ))}
         </ol>
         <div ref={chart} className="path-chart" data-figure="serie" data-theme="papel" />

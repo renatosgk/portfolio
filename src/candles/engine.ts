@@ -29,6 +29,8 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
   // Cada candle: x, y, largura, altura, pavio.
   const now = new Float32Array(count * 5)
   const from = new Float32Array(count * 5)
+  const levels = new Uint8Array(count)
+  const fromLevels = new Uint8Array(count)
   const phase = Float32Array.from({ length: count }, () => Math.random())
   const figures = new Map<string, Figure>()
   const pointer = { x: -999, y: -999 }
@@ -37,6 +39,7 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
   let figure: Figure | null = null
   let fromPalette = PALETTES.papel
   let start = -1e9
+  let parade = false
   let lastScroll = scrollY
 
   const resize = () => {
@@ -77,7 +80,10 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
     lastScroll = scrollY
     if (!slot || next.name !== slot.name || next.element !== slot.element) {
       from.set(now)
+      fromLevels.set(levels)
       if (slot) fromPalette = PALETTES[slot.theme]
+      // De um gráfico para outro, os candles andam em fila. Nos desenhos, chegam soltos.
+      parade = !!slot && [slot.name, next.name].every((name) => name === 'bolsa' || name === 'serie')
       // Na chegada não há figura anterior: a primeira já entra no lugar.
       start = calm || !slot ? -1e9 : time
       figure = null
@@ -111,6 +117,9 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
     const heat = slot.name === 'servidores' ? signals.heat : 1
     const reach = 80
     const drawn = slot.name === 'serie' ? signals.drawn : slot.name === 'bolsa' ? signals.chart : 1
+    // Na passagem, os candles encolhem perto dos textos, para não passar por cima deles.
+    const margin = 48 * (1 - color) + 1
+    const texts = morph < 1 ? [...document.querySelectorAll('[data-clear]')].map((element) => element.getBoundingClientRect()) : []
     let current = -1
     let previous = -1
     for (let i = 0; i < count; i++) {
@@ -128,13 +137,20 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
       const w = ghost ? 0 : spot.w * size
       if (!calm && h && spot.wick === 0 && !spot.base) h *= 1 + 0.14 * Math.sin(time / 700 + phase[i] * 6.3)
       let warm = spot.hot && heat > phase[i] * 0.9
+      levels[i] = warm ? HOT : Math.round(spot.tone * (LEVELS - 1))
       if (morph < 1) {
-        const t = ease(clamp((morph * 1.6 - (i / count) * 0.35 - phase[i] * 0.25)))
-        now[k] = mix(from[k], x, t)
-        now[k + 1] = mix(from[k + 1], y, t)
-        now[k + 2] = mix(from[k + 2], w, t)
-        now[k + 3] = mix(from[k + 3], h, t)
-        now[k + 4] = mix(from[k + 4], wick * size * shown, t)
+        const step = parade ? clamp(morph * 1.45 - (i / count) * 0.45) : clamp(morph * 1.6 - (i / count) * 0.35 - phase[i] * 0.25)
+        const t = ease(step)
+        // Em fila, cada um guarda a cor antiga até metade do caminho.
+        if (parade && step < 0.5) levels[i] = fromLevels[i]
+        // Quem não tem lugar na figura nova some logo na saída.
+        const grow = parade && h === 0 ? clamp(step * 3.5) : t
+        // Em fila, o candle desce primeiro e depois desliza para o lado.
+        now[k] = mix(from[k], x, parade ? ease(clamp(step * 1.5 - 0.5)) : t)
+        now[k + 1] = mix(from[k + 1], y, parade ? ease(clamp(step * 1.5)) : t)
+        now[k + 2] = mix(from[k + 2], w, grow)
+        now[k + 3] = mix(from[k + 3], h, grow)
+        now[k + 4] = mix(from[k + 4], ghost ? 0 : wick * size * shown, grow)
       } else {
         now[k] = x
         now[k + 1] = y
@@ -143,6 +159,12 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
         now[k + 4] = ghost ? 0 : wick * size * shown
       }
       let [px, py, pw, ph] = [now[k], now[k + 1], now[k + 2], now[k + 3]]
+      let room = 1
+      for (const text of texts) {
+        const away = Math.hypot(Math.max(text.left - px, 0, px - text.right), Math.max(text.top - py, 0, py - text.bottom)) - ph / 2
+        room = Math.min(room, clamp(away / margin))
+      }
+      ph *= room
       if (ph < 0.35 || px < -pw || px > width + pw || py < -ph || py > height + ph) continue
       const [dx, dy] = [px - pointer.x, py - pointer.y]
       if (!spot.base && dx * dx + dy * dy < reach * reach) {
@@ -151,13 +173,13 @@ export function createEngine(canvas: HTMLCanvasElement, calm: boolean) {
         py -= force * 9
         if (spot.wick === 0 && force > phase[i]) warm = true
       }
-      const level = warm ? HOT : Math.round(spot.tone * (LEVELS - 1))
+      const level = warm && !(parade && morph < 1) ? HOT : levels[i]
       if (level !== current) {
         ctx.fillStyle = colors[level]
         current = level
       }
       ctx.fillRect(px - pw / 2, py - ph / 2, pw, ph)
-      const line = now[k + 4]
+      const line = now[k + 4] * room
       if (line > ph || (line && !pw)) ctx.fillRect(px - 0.75, py - line / 2, 1.5, line)
     }
 

@@ -28,6 +28,6 @@ npm run dev
 | Movimento e cores dos candles | `src/candles/engine.ts` |
 | Cores e fonte da página | topo de `src/styles.css` |
 | Foto | `src/assets/renato.webp` (fundo transparente) |
-| Currículo | `public/curriculo.pdf` |
+| Currículo | `curriculo/curriculo.html`; `swift curriculo/gerar.swift` refaz o `public/curriculo.pdf` no macOS |
 
 Quem prefere menos movimento vê as figuras prontas, sem transição.

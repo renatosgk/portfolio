@@ -6,7 +6,7 @@ const TOKENS = SCRIPT.split(/('[^']*')/).map((text, i) => ({ text, kind: i % 2 ?
 export default function Code({ typed }: { typed: number }) {
   let start = 0
   return (
-    <div className="code" aria-hidden="true">
+    <div className="code" data-clear aria-hidden="true">
       <b>renato.py</b>
       <pre>
         {TOKENS.map(({ text, kind }, i) => {
