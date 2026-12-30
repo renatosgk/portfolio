@@ -1,12 +1,10 @@
 # Portfólio de Renato Kenji Sugaki
 
-> Você vê a tela. Eu construo o caminho por trás dela.
+> Cuido do que não aparece.
 
-**No ar:** [portfolio-ten-eta-q1paxsos52.vercel.app](https://portfolio-ten-eta-q1paxsos52.vercel.app)
+Na abertura, um código é escrito ao lado da foto e cada linha faz aparecer um pedaço da página, até desenhar um ano do S&P 500 em candles, as barras dos gráficos de bolsa. Os preços são do Yahoo Finance e ficam salvos em `src/data/sp500.ts`. Com a rolagem, os mesmos candles se remontam na trajetória e no desenho de cada projeto.
 
-A rolagem acompanha um pedido, em forma de luz, por um caminho de portais torii: permissão, fila, dados e resposta. Os nomes gravados nos pilares são as tecnologias que uso.
-
-Feito com React, TypeScript, Vite, Three.js e CSS puro.
+Feito com React, TypeScript, Vite, Canvas 2D e CSS puro.
 
 ## Rodar localmente
 
@@ -21,12 +19,15 @@ npm run dev
 
 | O que mudar | Arquivo |
 |---|---|
-| Frase de abertura | `src/components/Story.tsx` |
-| Etapas da história | `src/scene/journey.ts` |
-| Nomes nos pilares e câmera | `src/scene/stage.ts` |
+| Abertura | `src/components/Hero.tsx` |
+| Código da abertura | `src/script.ts` |
+| Trajetória em gráfico | `src/components/Path.tsx` |
 | Projetos | `src/data/projects.ts` |
 | Contatos e linha do tempo | `src/data/profile.ts` |
-| Cores e fonte | topo de `src/styles.css` |
+| Desenhos feitos de candles | `src/candles/figures.ts` |
+| Movimento e cores dos candles | `src/candles/engine.ts` |
+| Cores e fonte da página | topo de `src/styles.css` |
+| Foto | `src/assets/renato.webp` (fundo transparente) |
 | Currículo | `public/curriculo.pdf` |
 
-Quem prefere menos movimento, ou não tem placa de vídeo, vê imagens paradas e a história em texto.
+Quem prefere menos movimento vê as figuras prontas, sem transição.

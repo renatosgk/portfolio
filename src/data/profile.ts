@@ -5,9 +5,10 @@ export const profile = {
   resume: '/curriculo.pdf',
 }
 
+/** Trajetória, na ordem em que aparece no gráfico. */
 export const milestones = [
-  { when: '2024', what: 'Começo Análise e Desenvolvimento de Sistemas na FIAP.' },
-  { when: '2025', what: 'LUME: minha API passa a ouvir sensores.' },
-  { when: '2026', what: 'OrbitX e OS Fácil: filas, permissões e IA em projetos completos. Termino a FIAP.' },
+  { when: '2024', what: 'Entro na FIAP para aprender a construir sistemas.' },
+  { when: '2025', what: 'Uma API minha passa a ouvir sensores. Nasce o LUME.' },
+  { when: '2026', what: 'Filas, permissões e IA entram na conversa, com OrbitX e OS Fácil. Termino a FIAP.' },
   { when: 'Agora', what: 'Estudo ServiceNow para tirar a certificação e procuro o próximo time.' },
 ]

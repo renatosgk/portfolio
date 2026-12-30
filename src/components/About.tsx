@@ -1,30 +1,27 @@
-import photo from '../assets/renato.jpg'
-import { milestones } from '../data/profile'
-import { useSeen } from '../hooks'
-import Reveal from './Reveal'
+import { useState } from 'react'
+import { projects } from '../data/projects'
+
+const TOOLS = [...new Set(projects.flatMap((project) => project.stack))]
 
 export default function About() {
-  const [path, seen] = useSeen<HTMLOListElement>(0.3)
+  const [tool, setTool] = useState('Java')
+  const used = projects.filter((project) => project.stack.includes(tool))
+
   return (
-    <section id="sobre" className="about">
-      <div className="wrap about-grid">
-        <Reveal>
-          <img className="portrait" src={photo} alt="Renato Kenji" width={680} height={850} loading="lazy" />
-        </Reveal>
-        <div>
-          <Reveal>
-            <h2>Gosto da parte que ninguém vê.</h2>
-            <p className="about-text">
-              Sou o Renato, de São Paulo. Escrevo sistemas claros, que outra pessoa consegue ler e
-              manter. Me interesso em especial por sistemas financeiros e pipelines de dados.
-            </p>
-          </Reveal>
-          <ol ref={path} className={seen ? 'milestones is-seen' : 'milestones'}>
-            {milestones.map(({ when, what }) => (
-              <li key={when}><strong>{when}</strong><span>{what}</span></li>
-            ))}
-          </ol>
+    <section id="ferramentas" className="about" data-bg="papel">
+      <div className="wrap">
+        <h2>Escolha uma ferramenta e veja onde usei.</h2>
+        <div className="tools">
+          {TOOLS.map((name) => (
+            <button key={name} type="button" aria-pressed={name === tool} onClick={() => setTool(name)}>{name}</button>
+          ))}
         </div>
+        <p className="tools-answer" aria-live="polite">
+          {tool}:{' '}
+          {used.map((project, i) => (
+            <span key={project.id}>{i > 0 && (i === used.length - 1 ? ' e ' : ', ')}<a href={`#${project.id}`}>{project.name}</a></span>
+          ))}
+        </p>
       </div>
     </section>
   )

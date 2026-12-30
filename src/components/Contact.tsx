@@ -16,9 +16,10 @@ export default function Contact() {
     navigator.clipboard.writeText(profile.email).then(() => setStatus('copied'), () => setStatus('failed'))
 
   return (
-    <footer id="contato" className="contact">
-      <div className="wrap contact-copy">
-        <h2>O próximo caminho pode ser o seu.</h2>
+    <footer id="contato" className="contact" data-bg="azul">
+      <div className="wrap contact-grid">
+        <div className="contact-copy">
+        <h2>Vamos conversar de perto?</h2>
         <p>Procuro uma vaga de backend ou de dados. Me conte o que o seu time está construindo.</p>
         <div className="actions">
           <a className="button" href={mail}>Escrever para o Renato</a>
@@ -31,6 +32,8 @@ export default function Contact() {
           <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href={profile.resume} target="_blank" rel="noopener noreferrer">Currículo em PDF</a></li>
         </ul>
+        </div>
+        <div className="contact-hello" data-figure="oi" data-theme="azul" />
       </div>
     </footer>
   )

@@ -1,22 +1,24 @@
 import About from './components/About'
-import Backdrop from './components/Backdrop'
+import Candles from './components/Candles'
 import Contact from './components/Contact'
 import Header from './components/Header'
+import Hero from './components/Hero'
+import Path from './components/Path'
 import Projects from './components/Projects'
-import Story from './components/Story'
 
 export default function App() {
   return (
     <>
       <a className="skip-link" href="#projetos">Pular para os projetos</a>
-      <Backdrop />
       <Header />
       <main>
-        <Story />
+        <Hero />
+        <Path />
         <Projects />
         <About />
       </main>
       <Contact />
+      <Candles />
     </>
   )
 }
